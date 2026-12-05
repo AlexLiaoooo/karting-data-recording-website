@@ -25,6 +25,9 @@ A mobile-first, local-first web application for recording competition karting ty
 - The Session list shows each Run's phase and offers a direct hot-reading shortcut for the
   latest unfinished Run. Switching views preserves both sets of readings; hot inputs show
   their cold references and calculated gains.
+- Kart setup guide in **Track tools** and inside each Run. It covers 12 driver symptoms and
+  track conditions in English and Simplified Chinese, with checks, a single test to consider,
+  what to compare next, and links to the relevant chassis, tyre, and racing references.
 - Setup experiment journal: link a baseline Run, record what changed and what you expected
   before going out, then add the outcome on return. Search past experiments from Home,
   reopen either Run, or compare the linked pair with both sets of conditions beside the result.

@@ -1,7 +1,7 @@
 # Karting Data Recording Website — Design Document
 
-**Document status:** Implemented prototype v1.36 (committed and pushed to GitHub)
-**Last updated:** 2026-10-29
+**Document status:** Implemented prototype v1.37 (committed and pushed to GitHub)
+**Last updated:** 2026-12-06
 **Deployment target:** Vercel
 **Primary device:** Mobile phone  
 **Initial storage model:** Local to the current browser/device, without user accounts
@@ -666,6 +666,19 @@ had each been used twice and two were never used, so the list read 1.8, 1.7, 1.6
 1.16 … 1.9. The dates were always right and are unchanged; only the numbers moved. What was v1.5
 and v1.6 of 2026-08-19 is now v1.9 and v1.10, what was v1.9 is now v1.11, and what was v1.11 is
 now v1.12.
+
+### Implemented prototype v1.37 — 2026-12-06
+
+- Added a bilingual kart setup guide under Home → Track tools and a modal shortcut inside
+  the Run editor. The shortcut returns the driver to the same Run and feedback.
+- Twelve topics cover corner entry, mid-corner, exit, track and tyre conditions, and issues
+  that warrant a mechanical inspection. Each gives a check, a possible test and what to
+  compare on the next Run. The guide uses the existing setup experiment journal for recording.
+- The content ships with the app for offline reading. Its external links point to the
+  original references for chassis fitment, model-specific baselines, and tyre guidance.
+  These include the [CRG chassis tuning manual](https://nhka.net/wp-content/uploads/2018/02/crg-setup-guide.pdf),
+  the [Birel ART OK setup sheet](https://www.birelart.com/public/karts/modelli/pdf/2/setup%20kart%20OK.pdf),
+  [MG Tires](https://mgtires.com/en/pneus-de-kart/sm2), Comet Kart Sales and TKART.
 
 ### Implemented prototype v1.36 — 2026-10-29
 
