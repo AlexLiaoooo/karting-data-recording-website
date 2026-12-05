@@ -941,14 +941,16 @@ h2 {
 
 .setup-guide ol { padding-inline-start: 1.4rem; }
 .setup-jump { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block: 1rem; }
-.setup-jump a {
+.setup-jump button {
   align-items: center;
   background: var(--surface-blue);
   border: 1px solid var(--line);
   border-radius: 0.65rem;
   color: var(--text);
+  cursor: pointer;
   display: inline-flex;
   min-height: 44px;
+  font-size: 0.875rem;
   padding-inline: 0.75rem;
 }
 .setup-group h2 { scroll-margin-top: 5rem; }
