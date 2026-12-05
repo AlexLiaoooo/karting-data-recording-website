@@ -137,6 +137,15 @@ export const setupGroups: SetupGroup[] = [
         sources: ["mgSlick", "birel"],
       },
       {
+        id: "grip-fades",
+        title: guideText("Grip fades late in the Run", "抓地力在 Run 后段下降"),
+        feels: guideText("The kart feels good early, then starts sliding or needs more steering on comparable laps.", "前段操控良好，但后段在可比较的圈中开始滑动，或需要更大的方向角。"),
+        check: guideText("Compare late laps with similar traffic and driving inputs. Inspect the tyres and measure hot pressure immediately after returning. Note how many laps the current set has done.", "比较交通情况和驾驶动作相近的后段圈。回维修区后立即检查轮胎、测量热胎压力，并记下当前这套胎的累计圈数。"),
+        try: guideText("If hot pressure repeatedly ends above your compound’s recommended range, test a slightly lower cold starting pressure within the tyre maker’s guidance. If pressure is in range, inspect wear and review the late-run feedback before changing anything.", "若热胎压力持续高于该配方的建议范围，可按厂商指引测试略低的冷胎起始压力。若压力已在范围内，先检查磨耗并复盘后段反馈，再决定是否改动。"),
+        compare: guideText("Compare late-run grip and lap consistency at the same Run length. Check whether warm-up now takes longer.", "在相同的 Run 长度下比较后段抓地力和圈速一致性，并查看暖胎是否变慢。"),
+        sources: ["mgSlick", "frontTrack"],
+      },
+      {
         id: "grip-builds",
         title: guideText("Rubbered-in track makes the kart feel tied down", "铺胶后车身发紧"),
         feels: guideText("Steering feels heavier, the kart drags or hopping appears as the track gains grip.", "随着赛道抓地力上升，方向变重、车辆发紧掉速，或开始跳动。"),
