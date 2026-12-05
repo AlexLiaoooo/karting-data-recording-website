@@ -939,6 +939,15 @@ h2 {
   transform: rotate(90deg);
 }
 
+.setup-guide ol { padding-inline-start: 1.4rem; }
+.setup-guide li + li { margin-top: 0.5rem; }
+.setup-topic + .setup-topic { margin-top: 0.65rem; }
+.setup-topic .editor-body { color: var(--text); line-height: 1.55; }
+.setup-topic dt { font-weight: 700; margin-top: 0.85rem; }
+.setup-topic dd { margin-inline-start: 0; }
+.setup-sources { padding-inline-start: 1.25rem; font-size: 0.875rem; }
+.setup-sources a { color: var(--blue); overflow-wrap: anywhere; }
+
 .editor-body {
   border-top: 1px solid var(--line);
   padding: 14px;

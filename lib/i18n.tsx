@@ -18,6 +18,18 @@ const LANGUAGE_STORAGE_KEY = "kart-data-language";
  * English rather than a missing-key placeholder. `{name}` placeholders are filled from params.
  */
 const zh: Record<string, string> = {
+  "Kart setup guide": "卡丁车调校指南",
+  "Match driver feedback to a setup test": "根据车手反馈选择调校测试",
+  "Find what the driver feels, check the likely causes and pick one change for the next Run.": "找到与车手感受相符的现象，排查可能原因，再为下一次 Run 选择一项改动。",
+  "Start from a baseline": "从基准设定开始",
+  "Use the setup sheet for your chassis, your tyre maker’s pressure guidance and your class rules. Check the kart before testing, especially after contact or a sudden handling change.": "查阅对应底盘的设定表、轮胎厂商的胎压指引及组别规则。测试前先检查车辆，碰撞或操控突然变化后尤其如此。",
+  "Record the corner, when it happens, track grip and tyre readings. Compare repeatable laps on the same tyre set in similar conditions.": "记录具体弯道、出现时机、赛道抓地力和轮胎数据。使用同一套轮胎，在相近条件下比较可重复的圈速与感受。",
+  "Change one setting at a time. Save the starting values and use the Run experiment journal to record what changed, what you expected and what happened.": "每次只改一项。保留起始设定，在 Run 实验日志中记录改动、预期和实际结果。",
+  "Use the manufacturer’s fitment and torque instructions. Have a kart mechanic inspect steering or braking faults, looseness, or suspected damage before driving again.": "按厂商要求安装并紧固。如发现转向或制动异常、零件松动或疑似损坏，请由卡丁车技师检查后再上赛道。",
+  "Check first": "先检查",
+  "One test to try": "可尝试的一项测试",
+  "Compare next run": "下一次 Run 对比",
+  "Sources": "资料来源",
   "This tab's recorded data exported as a separate copy": "已将此标签页中的记录导出为独立副本",
   "Records have not loaded in this tab. Reload to retry safely; no backup can be exported from an unread snapshot.": "此标签页尚未读取记录。请重新加载以安全重试；未读取的数据不能导出为备份。",
   "An app update is ready": "网站新版本已准备就绪",

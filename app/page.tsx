@@ -26,6 +26,7 @@ import {
   Save,
   Settings,
   Share2,
+  SlidersHorizontal,
   Timer,
   Trash2,
   Trophy,
@@ -37,6 +38,7 @@ import {
 import { ChangeEvent, FocusEvent as ReactFocusEvent, FormEvent, ReactNode, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { emptyAppData, loadData, saveData } from "@/lib/database";
 import { Modal } from "@/components/modal";
+import { SetupGuide } from "@/components/setup-guide";
 import { readPreference, writePreference } from "@/lib/preferences";
 import { buildCsv } from "@/lib/csv";
 import { AppData, createRun, emptyExperiment, nextRunNumber, EventRecord, RunRecord, SessionRecord, SetupTemplate, TyreCorner } from "@/lib/types";
@@ -73,7 +75,7 @@ import { EditingSession, useEditingSession } from "@/components/editing-session"
 import { WriterConflictError } from "@/lib/writer-lease";
 import { renewWriter } from "@/lib/writer-session";
 
-type Screen = "home" | "events" | "event" | "session" | "run" | "compare" | "journal" | "timeline" | "briefing" | "tyres" | "components" | "handover" | "debrief" | "logger" | "settings" | "track-maps" | "session-track-notes";
+type Screen = "home" | "events" | "event" | "session" | "run" | "compare" | "journal" | "timeline" | "briefing" | "tyres" | "components" | "handover" | "debrief" | "logger" | "settings" | "track-maps" | "session-track-notes" | "setup-guide";
 type DeleteTarget = { kind: "event" | "session" | "run" | "template"; id: string; name: string };
 type EventFormData = Omit<EventRecord, "id" | "sessions" | "createdAt" | "updatedAt">;
 /** As the form holds it. A blank condition or temperature means "same as the Event". */
@@ -965,6 +967,11 @@ function Recorder() {
 
           <section className="list-section">
             <div className="section-heading"><h2>{t("Track tools")}</h2></div>
+            <button type="button" className="list-item" onClick={() => setScreen("setup-guide")}>
+              <span className="list-icon"><SlidersHorizontal /></span>
+              <span className="list-copy"><strong>{t("Kart setup guide")}</strong><span>{t("Match driver feedback to a setup test")}</span></span>
+              <ChevronRight />
+            </button>
             <button type="button" className="list-item" aria-label={t("Component-life notebook")} onClick={() => setScreen("components")}><span className="list-icon"><Wrench /></span><span className="list-copy"><strong>{t("Component-life notebook")}</strong><span>{t("Part usage, service records and your maintenance reminders")}</span></span><ChevronRight /></button>
             <button className="list-item" onClick={() => setScreen("track-maps")}>
               <span className="list-icon"><MapPinned /></span>
@@ -996,6 +1003,8 @@ function Recorder() {
         </div>
       </>
     );
+  } else if (screen === "setup-guide") {
+    content = <><TopBar title="Kart Data" onBack={() => setScreen("home")} /><SetupGuide /></>;
   } else if (screen === "events") {
     content = (
       <>

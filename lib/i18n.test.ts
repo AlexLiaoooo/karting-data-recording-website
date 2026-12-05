@@ -19,6 +19,7 @@ const SOURCES = [
   "components/component-services.tsx",
   "components/component-drafts.tsx",
   "components/editing-session.tsx",
+  "components/setup-guide.tsx",
   "lib/handover.ts",
   ...readdirSync(join(ROOT, "components/track-map"))
     .filter((file) => file.endsWith(".tsx"))
