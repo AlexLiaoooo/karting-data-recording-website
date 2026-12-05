@@ -10,6 +10,14 @@ export const setupSources = {
     title: guideText("Comet Kart Sales · caster and camber", "Comet Kart Sales · 主销后倾角与外倾角"),
     url: "https://cometkartsales.com/blogs/news/understanding-caster-and-camber",
   },
+  crgTroubleshooting: {
+    title: guideText("CRG chassis tuning manual · troubleshooting", "CRG 底盘调校手册 · 操控排查"),
+    url: "https://nhka.net/wp-content/uploads/2018/02/crg-setup-guide.pdf#page=27",
+  },
+  rearTrack: {
+    title: guideText("TKART · rear track width test", "TKART · 后轮距赛道测试"),
+    url: "https://tkart.it/en/magazine/track-test-tech/variations-kart-rear-track-width",
+  },
 } satisfies Record<string, { title: GuideText; url: string }>;
 
 type SourceKey = keyof typeof setupSources;
@@ -48,6 +56,30 @@ export const setupGroups: SetupGroup[] = [
         try: guideText("If the front feels too sharp after brake release, test a small, equal reduction in front track within your chassis limits. Leave caster alone for this run.", "如果松刹车后车头响应过于敏锐，可在底盘允许范围内小幅、对称收窄前轮距。这一趟保持主销后倾角不变。"),
         compare: guideText("Check whether fewer corrections are needed and whether the front still reaches the apex without pushing.", "观察修正方向的次数是否减少，以及车头能否在不推头的情况下到达弯心。"),
         sources: ["crg", "comet"],
+      },
+    ],
+  },
+  {
+    id: "middle",
+    title: guideText("Mid-corner", "弯中"),
+    topics: [
+      {
+        id: "middle-binds",
+        title: guideText("Kart binds or pushes at the apex", "弯心发紧或推头"),
+        feels: guideText("Turn-in feels acceptable, then the kart drags or runs wide at steady steering. On a solid rear axle, both rear tyres staying heavily loaded can resist rotation.", "初段转向正常，但方向保持稳定时，车辆在弯心发紧、掉速或推向外侧。整体式后轴的两条后胎如果一直承受较大载荷，车辆就更难转过弯。"),
+        check: guideText("Check whether speed drops while the rear feels stuck, or the front simply slides. Compare a clean lap off the kerbs with similar entry speed.", "区分车尾发紧并掉速，还是前胎单纯外滑。以相近的入弯速度跑一圈干净的路线，避开路肩后对比。"),
+        try: guideText("If the kart stays flat and the inside rear appears slow to unload, discuss a small increase in caster within the chassis guide. Use the manufacturer’s alignment procedure after changing caster.", "如果车辆在弯中偏平、内侧后轮卸载较慢，可与技师讨论在底盘指引范围内略增主销后倾角。改动后按厂商步骤重新检查定位。"),
+        compare: guideText("Look for freer rotation and less speed loss at the same apex. Check for heavier steering or a loose rear on entry.", "观察同一弯心是否更容易转过弯、掉速是否减少，同时留意方向是否变重或入弯车尾变松。"),
+        sources: ["comet", "crgTroubleshooting"],
+      },
+      {
+        id: "middle-hop",
+        title: guideText("Rear hops in a loaded corner", "弯中受力时车尾连续跳动"),
+        feels: guideText("The rear bounces repeatedly in a sustained turn, especially as grip builds.", "在持续转向的弯道中，车尾反复跳动，赛道抓地力上升后尤其明显。"),
+        check: guideText("Distinguish repeated rear hopping from a single bump or kerb strike. Have a mechanic check the kart after contact or if the vibration is new or severe.", "区分车尾反复跳动与单次颠簸或压路肩。若发生过碰撞，或振动突然出现、程度严重，先由技师检查车辆。"),
+        try: guideText("If hopping repeats on a smooth line, check whether your chassis guide recommends more rear track for this condition. The CRG manual suggests testing a wider rear track within the allowed range.", "如果在平顺路线仍反复跳动，先确认对应底盘是否建议在此条件下加宽后轮距。CRG 手册建议在允许范围内测试稍宽的后轮距。"),
+        compare: guideText("Compare how often the kart hops and how easily it rotates. Check whether exit traction changes.", "比较跳动次数和车辆转过弯的难易程度，并留意出弯牵引力的变化。"),
+        sources: ["crgTroubleshooting", "rearTrack"],
       },
     ],
   },
