@@ -156,4 +156,28 @@ export const setupGroups: SetupGroup[] = [
       },
     ],
   },
+  {
+    id: "inspection",
+    title: guideText("When to inspect the kart", "何时应先检查车辆"),
+    topics: [
+      {
+        id: "one-direction",
+        title: guideText("Handling is worse in one direction", "只在某一方向的弯道表现异常"),
+        feels: guideText("The kart consistently behaves differently in comparable left and right turns.", "在相近的左弯和右弯中，车辆表现持续不同。"),
+        check: guideText("Compare corners with similar speed and surface. Check left and right pressures, spacer positions and alignment against the baseline. Have a mechanic inspect for damage if the difference followed contact.", "先比较速度和路面相近的弯道。按基准设定核对左右胎压、垫片位置和定位。如果差异出现在碰撞后，由技师检查是否损坏。"),
+        try: guideText("Correct any unintended mismatch to the documented baseline before testing a handling change.", "先将意外偏差恢复到已记录的基准，再考虑调校测试。"),
+        compare: guideText("Compare left and right again once the kart has been checked and the tyres are warm.", "检查完成且轮胎进入工作状态后，再对比左右弯的表现。"),
+        sources: ["crgTroubleshooting"],
+      },
+      {
+        id: "braking",
+        title: guideText("Kart becomes unstable under braking", "制动时车辆不稳定"),
+        feels: guideText("The rear locks, the kart pulls, or braking response changes before turn-in.", "开始转向前出现后轮抱死、车辆跑偏，或制动响应改变。"),
+        check: guideText("Bring the kart in. Have a mechanic check the brakes, steering and wheel security if braking is inconsistent, the pedal feels abnormal or the kart pulls.", "先回维修区。若制动表现不一致、踏板脚感异常或车辆跑偏，由技师检查制动、转向和车轮的紧固情况。"),
+        try: guideText("Once the kart is cleared for use, repeat a consistent braking and release sequence from the established setup before adjusting the chassis.", "确认车辆可以安全使用后，先用既定设定复测，保持制动和松刹车动作一致，再考虑改底盘。"),
+        compare: guideText("Record whether it happens in a straight line or only with steering applied. Share any recurring fault with the mechanic.", "记录现象发生在直线制动时，还是只在打方向时出现。若异常重现，反馈给技师。"),
+        sources: ["crgTroubleshooting"],
+      },
+    ],
+  },
 ];
