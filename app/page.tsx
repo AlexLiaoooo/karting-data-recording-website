@@ -1736,6 +1736,8 @@ function TyreReference({ cold, gain, unit }: { cold: string; gain: number | null
 
 function RunEditor({ run, session, saveState, templates, tyreSets, components, tyreAge, pressureHint, entry, historicalRuns, onCompare, onBack, onUpdate, onDelete, onComplete, onSaveTemplate, onApplyTemplate, onHandover, onDebrief, onLoggerPhoto }: { run: RunRecord; session: SessionRecord; saveState: string; templates: SetupTemplate[]; tyreSets: AppData["tyreSets"]; components: AppData["components"]; tyreAge?: TyreUsage; pressureHint: PressureHint | null; entry: HistoricalRun; historicalRuns: HistoricalRun[]; onCompare: (baselineId: string, testId: string) => void; onBack: () => void; onUpdate: (updater: (run: RunRecord) => RunRecord) => void; onDelete: () => void; onComplete: () => void; onSaveTemplate: () => void; onApplyTemplate: () => void; onHandover: () => void; onDebrief: () => void; onLoggerPhoto: () => void }) {
   const { t } = useTranslation();
+  const [guideOpen, setGuideOpen] = useState(false);
+  const guideTitleId = useId();
   const lapCountWarningId = useId();
   const invalidLapCount = run.laps.trim() !== "" && lapCount(run.laps) === null;
   const phase = runRecordingPhase(run);
@@ -1879,6 +1881,9 @@ function RunEditor({ run, session, saveState, templates, tyreSets, components, t
               <Field label={t("General comments")} className="field-full"><textarea className="textarea" value={run.comments} onChange={(event) => setField("comments", event.target.value)} /></Field>
             </div>
           </details>}
+          <button type="button" className="button button-soft button-block" onClick={() => setGuideOpen(true)}>
+            <SlidersHorizontal />{t("Kart setup guide")}
+          </button>
           <RunExperiment entry={entry} runs={historicalRuns} phase={phase} onCompare={onCompare}
             onChange={updater => onUpdate(current => ({ ...current, experiment: updater(current.experiment ?? emptyExperiment()) }))} />
         </div>
@@ -1891,6 +1896,17 @@ function RunEditor({ run, session, saveState, templates, tyreSets, components, t
           </div>
         )}
       </div>
+      {guideOpen && (
+        <Modal labelledBy={guideTitleId} onDismiss={() => setGuideOpen(false)}>
+          <section className="modal-sheet">
+            <div className="modal-head">
+              <h2 id={guideTitleId}>{t("Kart setup guide")}</h2>
+              <button className="icon-button" type="button" aria-label={t("Close")} data-dialog-initial-focus onClick={() => setGuideOpen(false)}><X /></button>
+            </div>
+            <SetupGuide inDialog />
+          </section>
+        </Modal>
+      )}
     </>
   );
 }

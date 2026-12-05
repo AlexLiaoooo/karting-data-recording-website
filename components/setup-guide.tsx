@@ -2,12 +2,12 @@ import { ChevronRight } from "lucide-react";
 import { useTranslation } from "@/lib/i18n";
 import { setupGroups, setupSources } from "@/lib/setup-guide";
 
-export function SetupGuide() {
+export function SetupGuide({ inDialog = false }: { inDialog?: boolean }) {
   const { language, t } = useTranslation();
 
   return (
-    <div className="page-content setup-guide">
-      <h1>{t("Kart setup guide")}</h1>
+    <div className={inDialog ? "setup-guide" : "page-content setup-guide"}>
+      {!inDialog && <h1>{t("Kart setup guide")}</h1>}
       <p className="lead">{t("Find what the driver feels, check the likely causes and pick one change for the next Run.")}</p>
       <section className="summary-card" aria-labelledby="setup-baseline">
         <h2 id="setup-baseline">{t("Start from a baseline")}</h2>

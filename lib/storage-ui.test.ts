@@ -680,6 +680,33 @@ async function openRecordedRun(data: AppData) {
   await act(async () => run.click());
 }
 
+describe("kart setup guide", () => {
+  it("opens from Track tools and returns home", async () => {
+    await render();
+    const guide = [...container.querySelectorAll<HTMLButtonElement>(".list-item")]
+      .find(item => item.querySelector("strong")?.textContent === "Kart setup guide")!;
+    await act(async () => guide.click());
+    expect(container.querySelector("h1")?.textContent).toBe("Kart setup guide");
+    expect(container.querySelector(".setup-sources a")?.getAttribute("href")).toContain("crg-setup-guide.pdf");
+    await act(async () => button("Back").click());
+    expect(container.textContent).toContain("Track tools");
+  });
+
+  it("keeps Run feedback, phase and focus when dismissing the guide", async () => {
+    await openRecordedRun(recordWith(makeRun({ recordingPhase: "after" })));
+    await editInput("Corner entry", "Pushes at T3 after brake release");
+    const trigger = button("Kart setup guide");
+    trigger.focus();
+    await act(async () => trigger.click());
+    expect(container.querySelector("dialog[open]")?.getAttribute("aria-labelledby")).toBeTruthy();
+    expect(document.activeElement).toBe(button("Close"));
+    await act(async () => button("Close").click());
+    expect(document.activeElement).toBe(trigger);
+    expect(button("After Run").getAttribute("aria-pressed")).toBe("true");
+    expect(inputNamed("Corner entry").value).toBe("Pushes at T3 after brake release");
+  });
+});
+
 describe("before/after Run recording", () => {
   it("explains invalid lap counts beside the input and removes the warning for zero or blank", async () => {
     await openRecordedRun(recordWith(makeRun({ recordingPhase: "after" })));
