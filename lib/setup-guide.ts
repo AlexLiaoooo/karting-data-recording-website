@@ -18,6 +18,10 @@ export const setupSources = {
     title: guideText("TKART · rear track width test", "TKART · 后轮距赛道测试"),
     url: "https://tkart.it/en/magazine/track-test-tech/variations-kart-rear-track-width",
   },
+  frontTrack: {
+    title: guideText("TKART · front track width test", "TKART · 前轮距赛道测试"),
+    url: "https://tkart.it/en/magazine/track-test-tech/front-track-width",
+  },
 } satisfies Record<string, { title: GuideText; url: string }>;
 
 type SourceKey = keyof typeof setupSources;
@@ -80,6 +84,30 @@ export const setupGroups: SetupGroup[] = [
         try: guideText("If hopping repeats on a smooth line, check whether your chassis guide recommends more rear track for this condition. The CRG manual suggests testing a wider rear track within the allowed range.", "如果在平顺路线仍反复跳动，先确认对应底盘是否建议在此条件下加宽后轮距。CRG 手册建议在允许范围内测试稍宽的后轮距。"),
         compare: guideText("Compare how often the kart hops and how easily it rotates. Check whether exit traction changes.", "比较跳动次数和车辆转过弯的难易程度，并留意出弯牵引力的变化。"),
         sources: ["crgTroubleshooting", "rearTrack"],
+      },
+    ],
+  },
+  {
+    id: "exit",
+    title: guideText("Corner exit", "出弯"),
+    topics: [
+      {
+        id: "exit-slide",
+        title: guideText("Rear slides when power comes in", "加油时车尾外滑"),
+        feels: guideText("The kart reaches the apex, then the rear steps out as you apply throttle.", "车辆能到达弯心，但开始加油时车尾向外滑。"),
+        check: guideText("Check the rear tyres and their hot pressures. Repeat with a progressive throttle pick-up at the same point, as you unwind the steering.", "检查后胎状态和热胎压力，并在同一位置随着回方向逐步加油，观察现象是否重复。"),
+        try: guideText("If the rear still slides and your chassis guide supports it, try a small, equal reduction in rear track. The CRG troubleshooting guide lists this for a loose exit. Stay within permitted width and hub fitment.", "如果车尾仍滑，且对应底盘指引允许，可小幅、对称收窄后轮距。CRG 排查指南将此列为出弯车尾过松的一种测试。遵守轮距限制及轮毂安装要求。"),
+        compare: guideText("Look for cleaner throttle pick-up and better exit speed. Revert if the kart binds or hops in the middle of the corner.", "观察加油是否更顺、出弯速度是否提高。如果弯中发紧或跳动，恢复原设定。"),
+        sources: ["crgTroubleshooting", "rearTrack"],
+      },
+      {
+        id: "exit-push",
+        title: guideText("Kart runs wide on throttle", "加油时车头向外推"),
+        feels: guideText("The kart holds the apex, then drifts wide and needs more steering on exit. The rear may feel planted or drag.", "车辆能保持弯心路线，但加油出弯时向外推，需要加大方向，车尾可能感觉发紧或拖滞。"),
+        check: guideText("Repeat with a later, smoother throttle pick-up. Note whether the kart first starts to push at the apex or only when you accelerate.", "稍晚、平顺地加油再复测，并记录推头从弯心就开始，还是仅在加速时出现。"),
+        try: guideText("If the change began after a front track adjustment, return to the documented baseline first. If it persists, ask your chassis technician whether a shorter approved rear hub is an appropriate single test for exit bind.", "如果收尾问题出现在前轮距改动之后，先恢复已记录的基准设定。如果问题持续，可请底盘技师确认是否适合单独测试合规的较短后轮毂，以改善出弯发紧。"),
+        compare: guideText("Look for earlier steering unwind and a cleaner exit. Compare entry and mid-corner balance before keeping the change.", "观察是否可以更早回方向、出弯是否更顺。保留改动前也要比较入弯与弯中平衡。"),
+        sources: ["crgTroubleshooting", "frontTrack"],
       },
     ],
   },
