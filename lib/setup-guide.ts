@@ -22,6 +22,18 @@ export const setupSources = {
     title: guideText("TKART · front track width test", "TKART · 前轮距赛道测试"),
     url: "https://tkart.it/en/magazine/track-test-tech/front-track-width",
   },
+  birel: {
+    title: guideText("Birel ART · OK chassis setup sheet", "Birel ART · OK 底盘设定表"),
+    url: "https://www.birelart.com/public/karts/modelli/pdf/2/setup%20kart%20OK.pdf",
+  },
+  mgSlick: {
+    title: guideText("MG Tires · SM2 slick specifications", "MG Tires · SM2 光头胎规格"),
+    url: "https://mgtires.com/en/pneus-de-kart/sm2",
+  },
+  mgWet: {
+    title: guideText("MG Tires · SW2 rain tyre specifications", "MG Tires · SW2 雨胎规格"),
+    url: "https://mgtires.com/en/pneus-de-kart/sw2",
+  },
 } satisfies Record<string, { title: GuideText; url: string }>;
 
 type SourceKey = keyof typeof setupSources;
@@ -108,6 +120,39 @@ export const setupGroups: SetupGroup[] = [
         try: guideText("If the change began after a front track adjustment, return to the documented baseline first. If it persists, ask your chassis technician whether a shorter approved rear hub is an appropriate single test for exit bind.", "如果收尾问题出现在前轮距改动之后，先恢复已记录的基准设定。如果问题持续，可请底盘技师确认是否适合单独测试合规的较短后轮毂，以改善出弯发紧。"),
         compare: guideText("Look for earlier steering unwind and a cleaner exit. Compare entry and mid-corner balance before keeping the change.", "观察是否可以更早回方向、出弯是否更顺。保留改动前也要比较入弯与弯中平衡。"),
         sources: ["crgTroubleshooting", "frontTrack"],
+      },
+    ],
+  },
+  {
+    id: "conditions",
+    title: guideText("Track and tyre conditions", "赛道与轮胎条件"),
+    topics: [
+      {
+        id: "cold-low-grip",
+        title: guideText("Grip is low in the opening laps", "开场几圈抓地力低"),
+        feels: guideText("Grip builds as the Run goes on, or the whole kart feels slippery on a cold or green track.", "抓地力随圈数改善，或在低温、未铺胶的赛道上整车都偏滑。"),
+        check: guideText("Log cold and hot pressure for each tyre and when the grip arrives. Check compound, wear and track temperature before changing the chassis.", "记录每条轮胎的冷胎与热胎压力，以及抓地力何时出现。改底盘前先核对配方、磨耗和赛道温度。"),
+        try: guideText("If hot readings consistently miss your tyre maker’s working range, adjust the cold starting pressure a little toward reaching that range on the next Run. Use readings taken at the same point after each Run.", "如果热胎读数持续偏离厂商建议的工作范围，可小幅调整下一次 Run 的冷胎起始压力，使热胎压力更接近该范围。每趟结束后在相同的时间点测量。"),
+        compare: guideText("Compare how quickly grip arrives and whether it lasts through the Run. Recheck the hot readings before trying a chassis change.", "比较抓地力出现的速度以及能否维持到 Run 结束。尝试底盘改动前再核对热胎压力。"),
+        sources: ["mgSlick", "birel"],
+      },
+      {
+        id: "grip-builds",
+        title: guideText("Rubbered-in track makes the kart feel tied down", "铺胶后车身发紧"),
+        feels: guideText("Steering feels heavier, the kart drags or hopping appears as the track gains grip.", "随着赛道抓地力上升，方向变重、车辆发紧掉速，或开始跳动。"),
+        check: guideText("Check for hot pressure drift and identify the phase where the symptom starts. Treat a sudden vibration as an inspection issue.", "查看热胎压力是否发生变化，并确定症状起始于哪个过弯阶段。突然出现的振动应先检查车辆。"),
+        try: guideText("Start from the high-grip baseline for your chassis. Once settled there, use the mid-corner hopping or binding checks to choose one follow-up test.", "先采用对应底盘的高抓地基准设定。基准稳定后，根据弯中跳动或发紧的排查项选择一项后续测试。"),
+        compare: guideText("Compare steering effort, minimum corner speed and whether the kart stays settled over several clean laps.", "在多个干净圈中比较转向力度、最低过弯速度及车辆稳定性。"),
+        sources: ["birel", "comet"],
+      },
+      {
+        id: "wet",
+        title: guideText("Track turns wet or starts drying", "赛道转湿或开始变干"),
+        feels: guideText("Available grip changes sharply across the lap, and a drying line may develop.", "一圈内不同路段的抓地力变化明显，赛道上可能逐渐形成干线。"),
+        check: guideText("Check the event’s tyre rules and your exact rain tyre guidance. Record where the track is wet or drying and use a separate wet baseline.", "确认赛事轮胎规则及对应雨胎指引。记录哪些路段湿滑或正在变干，并使用单独的湿地基准。"),
+        try: guideText("Use the chassis maker’s rain setup for your model before fine tuning. Birel ART’s OK sheet gives a rain baseline with a wider front and narrower rear than its dry base. Use the tyre maker’s pressure guidance for your compound.", "细调前先采用厂商针对该车型的雨地设定。Birel ART 的 OK 设定表中，雨地基准较干地基准前轮距更宽、后轮距更窄。胎压按你所用配方的厂商指引设定。"),
+        compare: guideText("Compare confidence under braking, turn-in and traction only across laps with similar surface conditions. Mark tyre or surface changes in the Run notes.", "只在路面条件相近的圈之间比较制动信心、入弯和牵引力。轮胎或路面变化记入 Run 备注。"),
+        sources: ["birel", "mgWet"],
       },
     ],
   },
