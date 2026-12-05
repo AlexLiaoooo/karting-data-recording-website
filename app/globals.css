@@ -940,6 +940,18 @@ h2 {
 }
 
 .setup-guide ol { padding-inline-start: 1.4rem; }
+.setup-jump { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block: 1rem; }
+.setup-jump a {
+  align-items: center;
+  background: var(--surface-blue);
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+  color: var(--text);
+  display: inline-flex;
+  min-height: 44px;
+  padding-inline: 0.75rem;
+}
+.setup-group h2 { scroll-margin-top: 5rem; }
 .setup-guide li + li { margin-top: 0.5rem; }
 .setup-topic + .setup-topic { margin-top: 0.65rem; }
 .setup-topic .editor-body { color: var(--text); line-height: 1.55; }

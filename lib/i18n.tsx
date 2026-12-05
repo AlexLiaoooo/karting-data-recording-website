@@ -19,6 +19,7 @@ const LANGUAGE_STORAGE_KEY = "kart-data-language";
  */
 const zh: Record<string, string> = {
   "Kart setup guide": "卡丁车调校指南",
+  "Jump to setup topic": "跳转到调校主题",
   "Match driver feedback to a setup test": "根据车手反馈选择调校测试",
   "Find what the driver feels, check the likely causes and pick one change for the next Run.": "找到与车手感受相符的现象，排查可能原因，再为下一次 Run 选择一项改动。",
   "Start from a baseline": "从基准设定开始",
