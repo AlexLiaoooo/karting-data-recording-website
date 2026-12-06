@@ -37,11 +37,11 @@ function worker(source: string) {
     },
     caches: cache, fetch, URL,
   });
-  async function navigate() {
+  async function navigate(path = "/") {
     let result: Promise<unknown> | undefined;
     const tasks: Promise<unknown>[] = [];
     listeners.fetch({
-      request: { method: "GET", destination: "document", url: "https://kart.test/" },
+      request: { method: "GET", destination: "document", url: `https://kart.test${path}` },
       respondWith: (promise: Promise<unknown>) => { result = promise; },
       waitUntil: (promise: Promise<unknown>) => { tasks.push(promise); },
     });
@@ -97,6 +97,15 @@ describe.each([
     const instance = worker(source);
     instance.fetch.mockRejectedValue(new Error("Offline"));
     expect(await instance.navigate()).toBe(instance.cached);
+  });
+
+  it("serves the exported Chinese guide at its shareable URL while offline", async () => {
+    const instance = worker(source);
+    const guide = { ok: true, name: "Chinese setup guide" };
+    instance.match.mockImplementation(async path => path === "/zh/setup-guide.html" ? guide : undefined);
+    instance.fetch.mockRejectedValue(new Error("Offline"));
+    expect(await instance.navigate("/zh/setup-guide?shared=1")).toBe(guide);
+    expect(instance.fetch).not.toHaveBeenCalled();
   });
 
   it("waits for successful navigation responses to reach the cache", async () => {

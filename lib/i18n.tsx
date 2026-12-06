@@ -818,6 +818,10 @@ const translations: Record<Language, Record<string, string>> = { en: {}, zh };
 
 export type Translate = (key: string, params?: Record<string, string | number>) => string;
 
+export function translate(language: Language, key: string, params?: Record<string, string | number>) {
+  return fill(translations[language][key] ?? key, params);
+}
+
 type LanguageContextValue = { language: Language; setLanguage: (language: Language) => void; t: Translate };
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
@@ -867,7 +871,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }, [language]);
 
   const setLanguage = useCallback((next: Language) => writeLanguage(next), []);
-  const t = useCallback<Translate>((key, params) => fill(translations[language][key] ?? key, params), [language]);
+  const t = useCallback<Translate>((key, params) => translate(language, key, params), [language]);
 
   const value = useMemo(() => ({ language, setLanguage, t }), [language, setLanguage, t]);
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;

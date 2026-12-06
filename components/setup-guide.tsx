@@ -1,10 +1,14 @@
+"use client";
+
 import { ChevronRight } from "lucide-react";
 import { useId } from "react";
-import { useTranslation } from "@/lib/i18n";
+import { translate, useTranslation, type Language } from "@/lib/i18n";
 import { setupGroups, setupSources } from "@/lib/setup-guide";
 
-export function SetupGuide({ inDialog = false }: { inDialog?: boolean }) {
-  const { language, t } = useTranslation();
+export function SetupGuide({ inDialog = false, fixedLanguage }: { inDialog?: boolean; fixedLanguage?: Language }) {
+  const preferences = useTranslation();
+  const language = fixedLanguage ?? preferences.language;
+  const t = (key: string) => translate(language, key);
   const sectionId = useId();
 
   function jumpTo(id: string) {
@@ -14,7 +18,7 @@ export function SetupGuide({ inDialog = false }: { inDialog?: boolean }) {
   }
 
   return (
-    <div className={inDialog ? "setup-guide" : "page-content setup-guide"}>
+    <div className={inDialog ? "setup-guide" : "page-content setup-guide"} lang={language === "zh" ? "zh-CN" : "en"}>
       {!inDialog && <h1>{t("Kart setup guide")}</h1>}
       <p className="lead">{t("Find what the driver feels, check the likely causes and pick one change for the next Run.")}</p>
       <div className="setup-jump" role="group" aria-label={t("Jump to setup topic")}>
