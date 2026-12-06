@@ -108,6 +108,15 @@ describe.each([
     expect(instance.fetch).not.toHaveBeenCalled();
   });
 
+  it("uses the clean cached URL when the host serves the fallback worker", async () => {
+    const instance = worker(source);
+    const guide = { ok: true, name: "Chinese setup guide" };
+    instance.match.mockImplementation(async path => path === "/zh/setup-guide" ? guide : undefined);
+    instance.fetch.mockRejectedValue(new Error("Offline"));
+    expect(await instance.navigate("/zh/setup-guide/")).toBe(guide);
+    expect(instance.fetch).not.toHaveBeenCalled();
+  });
+
   it("waits for successful navigation responses to reach the cache", async () => {
     const instance = worker(source);
     instance.match.mockResolvedValue(undefined);

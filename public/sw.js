@@ -1,5 +1,5 @@
-const CACHE_NAME = "kart-data-shell-v2";
-const PRECACHE = ["/", "/manifest.webmanifest", "/icon.svg"];
+const CACHE_NAME = "kart-data-shell-v3";
+const PRECACHE = ["/", "/zh/setup-guide", "/manifest.webmanifest", "/icon.svg"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE)));
@@ -27,7 +27,7 @@ self.addEventListener("fetch", (event) => {
     if (event.request.destination === "document") {
       // Static export precaches the .html file while the public link uses a clean URL.
       const route = requestUrl.pathname.replace(/\/$/, "");
-      const exported = route && await cache.match(`${route}.html`);
+      const exported = route && (await cache.match(route) || await cache.match(`${route}.html`));
       if (exported) return exported;
       const shell = await cache.match("/");
       if (shell) return shell;
